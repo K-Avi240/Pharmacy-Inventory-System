@@ -5,7 +5,6 @@ FILE_NAME = 'medicines.csv'
 FIELDNAMES = ['ID', 'Name', 'Quantity', 'Price']
 
 def load_data():
-    """Reads data from the CSV file into a list of dictionaries."""
     medicines = []
     if not os.path.exists(FILE_NAME):
         return medicines
@@ -19,7 +18,6 @@ def load_data():
     return medicines
 
 def save_data(medicines):
-    """Writes the list of dictionaries back to the CSV file."""
     with open(FILE_NAME, mode='w', newline='') as file:
         writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
         writer.writeheader()
